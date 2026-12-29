@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free Ticket</title>
+<meta name="claude:search" content="Free Ticket is a directory of free, official sources for movies, anime, books and AI tools. Visitors filter by category, search, open a source, and copy a post about the page. Each entry looks like a cinema ticket with a tear-off stub.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;500;700&display=swap">
+<style>
+/* layout: marquee heading, sticky filter bar, one column of ticket stubs (two on wide screens) */
+:root{--bg:#eef1f8;--ticket:#ffffff;--ink:#171a3a;--muted:#565b7d;--stub:#ffc533;--stub-ink:#231a00;--line:#c9cee3;
+--display:'Baloo Da 2','Noto Sans Bengali',sans-serif;--body:'Hind Siliguri','Noto Sans Bengali',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142e;--ticket:#1d2045;--ink:#eef0ff;--muted:#a9aed3;--line:#3a3f6e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12142e;--ticket:#1d2045;--ink:#eef0ff;--muted:#a9aed3;--line:#3a3f6e;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(2.8rem,14vw,4.6rem)/1.15 var(--display);margin:0}
+h1 span{background:var(--stub);color:var(--stub-ink);padding:0 .18em;border-radius:6px;display:inline-block;transform:rotate(-2deg)}
+.lead{margin:12px 0 18px;color:var(--muted);max-width:34em;font-size:1.05rem}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:10px;z-index:5;display:grid;gap:10px}
+input{width:100%;font:inherit;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--ticket);color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:700 .95rem var(--body);cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 14px;text-decoration:none}
+button[aria-pressed="true"],.btn.main{background:var(--stub);border-color:var(--stub);color:var(--stub-ink)}
+:focus-visible{outline:3px solid var(--stub);outline-offset:2px}
+ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+li{display:grid;grid-template-columns:minmax(0,1fr) 84px;background:var(--ticket);border-radius:14px;overflow:hidden}
+.info{padding:14px 16px}
+.cat{font-size:.8rem;font-weight:700;color:var(--muted)}
+h2{font:800 1.4rem/1.3 var(--display);margin:2px 0 4px}
+.info p{margin:0}
+.note{font-size:.85rem;color:var(--muted);margin-top:6px!important}
+.stub{display:flex;align-items:center;justify-content:center;background:var(--stub);color:var(--stub-ink);font:800 1.3rem var(--display);text-decoration:none;text-align:center;
+border-left:3px dashed var(--bg);-webkit-mask:radial-gradient(circle 9px at 0 0,#0000 98%,#000) top left/100% 51% no-repeat,radial-gradient(circle 9px at 0 100%,#0000 98%,#000) bottom left/100% 51% no-repeat;mask:radial-gradient(circle 9px at 0 0,#0000 98%,#000) top left/100% 51% no-repeat,radial-gradient(circle 9px at 0 100%,#0000 98%,#000) bottom left/100% 51% no-repeat}
+.stub:focus-visible{outline-offset:-6px;outline-color:var(--stub-ink)}
+.share{margin-top:32px;border-top:2px dashed var(--line);padding-top:20px}
+.share p{margin:0 0 12px;white-space:pre-line;overflow-wrap:anywhere}
+.share div{display:flex;flex-wrap:wrap;gap:8px}
+.follow{display:block;text-align:center;font-size:1.1rem;padding:11px 16px;margin-bottom:20px}
+#gate{text-align:center;padding-block:12vh 0}
+#gate .follow{width:100%}
+#gopen:disabled{opacity:.45;cursor:not-allowed}
+footer{margin-top:28px;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <section id="gate">
+    <h1>Free <span>Ticket</span></h1>
+    <p class="lead">Follow @Mehedi_ng on X to open this page.</p>
+    <a class="btn main follow" id="gfollow" href="https://x.com/intent/follow?screen_name=Mehedi_ng" target="_blank" rel="noopener">1. Follow @Mehedi_ng on X</a>
+    <button class="follow" id="gopen" type="button" disabled>2. I followed, open the page</button>
+  </section>
+  <main id="page" hidden>
+  <header>
+    <a class="btn main follow" href="https://x.com/intent/follow?screen_name=Mehedi_ng" target="_blank" rel="noopener">Follow @Mehedi_ng on X</a>
+    <h1>Free <span>Ticket</span></h1>
+    <p class="lead">Movies, anime, books and AI tools from official sources, all on one page.</p>
+  </header>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search, e.g. Plex or books" aria-label="Search">
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <ul id="list"></ul>
+  <p id="empty" hidden>Nothing found. Try another name.</p>
+  <section class="share">
+    <h2>Tell your friends</h2>
+    <p id="post"></p>
+    <div>
+      <button id="copy" type="button">Copy text</button>
+      <a class="btn main" id="x" target="_blank" rel="noopener">Post on X</a>
+    </div>
+  </section>
+  <footer>This page hosts no videos or files. It only links to official sites. Free access, sign-up rules and country availability can change. Page created: 29 December 2026.</footer>
+  </main>
+</div>
+
+<script>
+/* ===== EDIT HERE ===== */
+const SITE_URL = ""; // put your link here after hosting
+const POST = "Free movies, anime, books and AI tools from official sources 🔖\nI put them all on one page 👇";
+// [category, name, description, note, link]
+const ITEMS = [
+ ["Movies","Plex","Free movies and TV shows with ads.","May ask for an account. Some titles vary by country.","https://watch.plex.tv/on-demand"],
+ ["Anime","Muse Asia","Official anime on YouTube.","Free to watch.","https://www.youtube.com/@MuseAsia"],
+ ["Anime","Ani-One Asia","Licensed anime on YouTube.","Some shows are members-only or region-limited.","https://www.youtube.com/@AniOneAsia"],
+ ["Books","Project Gutenberg","Classic ebooks you can download.","No account needed.","https://www.gutenberg.org"],
+ ["Books","Open Library","Read and borrow books online.","Borrowing needs an account.","https://openlibrary.org"],
+ ["AI","ChatGPT","Writing, ideas and answers.","Free plan has limits.","https://chatgpt.com"],
+ ["AI","Claude","Writing, analysis and coding help.","Free plan has limits.","https://claude.ai"],
+ ["AI","Gemini","Google's AI assistant.","Free plan has limits.","https://gemini.google.com"]
+];
+/* ======================= */
+const $ = id => document.getElementById(id);
+let active = "All";
+function el(tag, cls, text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function draw(){
+  const q = $("q").value.trim().toLowerCase();
+  const rows = ITEMS.filter(i => (active==="All"||i[0]===active) && i.slice(0,4).join(" ").toLowerCase().includes(q));
+  $("list").replaceChildren(...rows.map(([cat,name,desc,note,url])=>{
+    const li=el("li"), info=el("div","info"), a=el("a","stub","Go");
+    info.append(el("div","cat",cat),el("h2","",name),el("p","",desc),el("p","note",note));
+    a.href=url;a.target="_blank";a.rel="noopener";a.setAttribute("aria-label","Open "+name);
+    li.append(info,a);return li;
+  }));
+  $("empty").hidden = rows.length>0;
+}
+["All",...new Set(ITEMS.map(i=>i[0]))].forEach(c=>{
+  const b=el("button","",c);b.type="button";b.setAttribute("aria-pressed",c===active);
+  b.onclick=()=>{active=c;[...$("tabs").children].forEach(x=>x.setAttribute("aria-pressed",x===b));draw()};
+  $("tabs").append(b);
+});
+$("q").addEventListener("input",draw);
+const full = SITE_URL ? POST+"\n"+SITE_URL : POST;
+$("post").textContent = full;
+$("x").href = "https://x.com/intent/post?text="+encodeURIComponent(full);
+$("copy").onclick = () => {
+  const fail=()=>{getSelection().selectAllChildren($("post"));$("copy").textContent="Text selected, now copy it"};
+  navigator.clipboard ? navigator.clipboard.writeText(full).then(()=>$("copy").textContent="Copied",fail) : fail();
+};
+function unlock(){$("gate").hidden=true;$("page").hidden=false}
+$("gfollow").addEventListener("click",()=>{$("gopen").disabled=false});
+$("gopen").onclick=()=>{try{localStorage.setItem("ft-open","1")}catch(e){} unlock();scrollTo(0,0)};
+try{if(localStorage.getItem("ft-open"))unlock()}catch(e){}
+draw();
+</script>
+</body>
+</html>
